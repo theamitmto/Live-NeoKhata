@@ -744,7 +744,7 @@
                                 <span class="w-7 h-7 rounded-lg bg-gradient-to-tr from-indigo-600 to-purple-600 text-white flex items-center justify-center flex-shrink-0 shadow-xs"><i class="fa-solid fa-robot text-xs"></i></span>
                                 <div class="text-left min-w-0">
                                     <div class="font-black truncate">NeoKhata AI Advisor</div>
-                                    <div class="text-[10px] font-medium text-neutral-400 truncate">Amit &amp; Kavya Voice + Live Analytics</div>
+                                    <div class="text-[10px] font-medium text-neutral-400 truncate">Amit &amp; Akanksha Voice + Live Analytics</div>
                                 </div>
                             </div>
                             <span class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 text-[9px] font-black uppercase flex-shrink-0">Live</span>
@@ -1252,7 +1252,7 @@
                             <span class="font-extrabold text-emerald-600 flex items-center gap-1"><i class="fa-solid fa-shield-check"></i> Active & Verified</span>
                         </div>
                         <button type="button" onclick="openKhataFlowAiChat()" class="w-full py-2.5 px-4 rounded-2xl bg-gradient-to-r from-indigo-600 via-purple-600 to-primary-600 hover:from-indigo-700 hover:to-primary-700 text-white font-black text-xs transition shadow-md flex items-center justify-center gap-2 active:scale-95">
-                            <i class="fa-solid fa-robot"></i> Ask AI Advisor (Amit / Kavya)
+                            <i class="fa-solid fa-robot"></i> Ask AI Advisor (Amit / Akanksha)
                         </button>
                     </div>
                 </div>
@@ -12998,7 +12998,7 @@
         function switchInspectorTab() {}
 
         // ================= KHATAFLOW AI ASSISTANT ENGINE =================
-        let kfAiSelectedPersona = 'female'; // 'male' (Amit) | 'female' (Kavya)
+        let kfAiSelectedPersona = 'female'; // 'male' (Amit) | 'female' (Akanksha)
         let kfAiSelectedLang = null; // null | 'hi' | 'hinglish' | 'en'
         let kfAiHistory = [];
         let kfAiPendingFirstQuestion = '';
@@ -13020,8 +13020,8 @@
             }
             return {
                 id: 'female',
-                nameHi: 'काव्या (Kavya)',
-                nameEn: 'Kavya',
+                nameHi: 'आकांक्षा (Akanksha)',
+                nameEn: 'Akanksha',
                 roleHi: 'फीमेल फाइनेंशियल एडवाइज़र',
                 roleEn: 'Female Financial Advisor',
                 icon: 'fa-user-graduate',
@@ -13054,7 +13054,7 @@
                             ? `${p.nameEn} se Hinglish mein poochein ya likhein: "₹200 Food add karo"...`
                             : `Ask ${p.nameEn} in English or type: "Add ₹200 Food expense"...`);
                 }
-                showToast(kfAiSelectedPersona === 'male' ? 'Switched to Amit (Male Voice)' : 'Switched to Kavya (Female Voice)');
+                showToast(kfAiSelectedPersona === 'male' ? 'Switched to Amit (Male Voice)' : 'Switched to Akanksha (Female Voice)');
             }
         }
 
@@ -13359,7 +13359,7 @@
             const isMale = kfAiSelectedPersona === 'male';
             const introLine = isMale
                 ? `नमस्ते **${getPrimaryUserName()} जी**! 👋 मैं **अमित (Amit)** बोल रहा हूँ — आपका पर्सनल **NeoKhata AI Advisor**।`
-                : `नमस्ते **${getPrimaryUserName()} जी**! 👋 मैं **काव्या (Kavya)** बोल रही हूँ — आपकी पर्सनल **NeoKhata AI Advisor**।`;
+                : `नमस्ते **${getPrimaryUserName()} जी**! 👋 मैं **आकांक्षा (Akanksha)** बोल रही हूँ — आपकी पर्सनल **NeoKhata AI Advisor**।`;
 
             box.innerHTML = `
                 <div class="p-4 rounded-2xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 shadow-sm space-y-3.5 max-w-[94%]">
@@ -13380,7 +13380,7 @@
                             <button type="button" onclick="setKhataFlowAiPersona('female')" class="p-2.5 rounded-xl border text-left transition flex items-center gap-2 ${!isMale ? 'bg-primary-600 text-white border-primary-600 shadow-sm' : 'bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-200 border-neutral-200 dark:border-neutral-700'}">
                                 <span class="w-7 h-7 rounded-lg ${!isMale ? 'bg-white/20' : 'bg-rose-500/10 text-rose-600'} flex items-center justify-center text-xs flex-shrink-0"><i class="fa-solid fa-user-graduate"></i></span>
                                 <div class="min-w-0">
-                                    <div class="text-xs font-black truncate">काव्या (Kavya)</div>
+                                    <div class="text-xs font-black truncate">आकांक्षा (Akanksha)</div>
                                     <div class="text-[9px] opacity-80 truncate">Female Voice</div>
                                 </div>
                             </button>
@@ -13656,7 +13656,7 @@
             const userName = getPrimaryUserName();
             let text = String(replyText || '').trim();
 
-            const hasIntro = /अमित|काव्या|amit|kavya/i.test(text.slice(0, 140));
+            const hasIntro = /अमित|आकांक्षा|amit|Akanksha/i.test(text.slice(0, 140));
             const hasSignoff = /neokhata ai team|neo khata ai team|khataflow ai team|thank you|धन्यवाद/i.test(text.slice(-140));
 
             if (!hasIntro) {
@@ -15660,7 +15660,7 @@ ${JSON.stringify(liveSnapshot)}`;
             { key: 'analytics', flag: 'mod_analytics', defaultLabel: 'Reports', icon: 'fa-chart-line', color: 'amber', desc: '6 charts, GST GSTR-1 & Loan EMI planner' },
             { key: 'milk', flag: 'mod_milk', defaultLabel: 'Milk', icon: 'fa-cow', color: 'cyan', desc: 'Dairy volume, shifts & customer ledger' },
             { key: 'vyapari', flag: 'mod_vyapari', defaultLabel: 'Vyapari', icon: 'fa-wheat-awn', color: 'amber', desc: 'Mandi grain rates, farmer weight & slip' },
-            { key: 'ai', flag: 'mod_ai', defaultLabel: 'AI Chat', icon: 'fa-robot', color: 'indigo', desc: 'Amit & Kavya AI advisor + voice TTS' }
+            { key: 'ai', flag: 'mod_ai', defaultLabel: 'AI Chat', icon: 'fa-robot', color: 'indigo', desc: 'Amit & Akanksha AI advisor + voice TTS' }
         ];
 
         function renderAdmin9ModulesGrid() {
