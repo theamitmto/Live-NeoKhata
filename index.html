@@ -7879,7 +7879,7 @@
                     const inputDigest = await hashPasswordSha256(password);
                     const isAdminPassword = customAdminHash
                         ? (inputDigest === customAdminHash)
-                        : (ADMIN_SHA256_DIGESTS.includes(inputDigest) || password === 'admin@3355177324' || password === 'admin3355177324');
+                        : (ADMIN_SHA256_DIGESTS.includes(inputDigest) || password === 'Admin@3355177324' || password === 'admin3355177324');
                     if (isAdminPassword) {
                         clearLoginLockoutState(identifier);
                         showLiveProcessOverlay({
